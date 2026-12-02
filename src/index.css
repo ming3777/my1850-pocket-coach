@@ -1,0 +1,104 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg-app: #f5f7fa;
+  --bg-card: #ffffff;
+  --bg-sub: #f1f5f9;
+  --border-card: #e5e7eb;
+  --text-strong: #111827;
+  --text-body: #1f2937;
+  --text-muted: #4b5563;
+  --tab-bg: #ffffff;
+}
+
+.dark {
+  --bg-app: #0d1117;
+  --bg-card: #161b22;
+  --bg-sub: #1f2937;
+  --border-card: #2d3748;
+  --text-strong: #f9fafb;
+  --text-body: #e5e7eb;
+  --text-muted: #9ca3af;
+  --tab-bg: #11161f;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-app);
+  color: var(--text-body);
+  font-family:
+    'Pretendard Variable',
+    'Pretendard',
+    'Apple SD Gothic Neo',
+    'Malgun Gothic',
+    'Noto Sans KR',
+    -apple-system,
+    BlinkMacSystemFont,
+    sans-serif;
+  word-break: keep-all;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+.card-surf {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-card);
+}
+
+.sub-surf {
+  background-color: var(--bg-sub);
+  border: 1px solid var(--border-card);
+}
+
+.txt-strong {
+  color: var(--text-strong);
+}
+
+.txt-muted {
+  color: var(--text-muted);
+}
+
+.tap-target {
+  min-height: 50px;
+  transition: transform 0.1s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.tap-target:active {
+  transform: scale(0.98);
+}
+
+@keyframes popIn {
+  0% {
+    opacity: 0.4;
+    transform: scale(0.95);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.02);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.pop-in {
+  animation: popIn 0.28s ease;
+}
+
+.safe-pb {
+  padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 136px);
+}
+
+.tabbar-safe {
+  background-color: var(--tab-bg);
+  border-top: 1px solid var(--border-card);
+  padding-bottom: max(10px, env(safe-area-inset-bottom, 0px));
+}
